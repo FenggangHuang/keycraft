@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KeyCraft · 物理键盘打字训练</title>
+<meta name="description" content="为台式机/笔记本物理键盘设计的英文打字训练：引导课程、计时测试、打字游戏与自适应弱项练习，精确测量 WPM 与准确率。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f172a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='bold'%3E%E2%8C%A8%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" data-nav="home">
+    <span class="brand-key">⌨</span>
+    <span class="brand-name">Key<em>Craft</em></span>
+    <span class="brand-sub">物理键盘打字训练</span>
+  </div>
+  <nav class="mainnav">
+    <button class="navbtn" data-nav="home">首页</button>
+    <button class="navbtn" data-nav="lessons">引导课程</button>
+    <button class="navbtn" data-nav="test">计时测试</button>
+    <button class="navbtn" data-nav="drill">弱项训练</button>
+    <button class="navbtn" data-nav="game">词汇风暴</button>
+    <button class="navbtn" data-nav="about">WPM 说明</button>
+  </nav>
+  <div class="hud">
+    <span class="hud-chip" id="hud-streak" title="连续练习天数">🔥 <b>0</b><i>天</i></span>
+    <span class="hud-chip" id="hud-xp" title="累计经验值">⚡ <b>0</b><i>XP</i></span>
+    <button class="iconbtn" id="sound-toggle" title="开关音效">🔊</button>
+  </div>
+</header>
+
+<main id="app"><!-- 视图由 app.js 渲染 --></main>
+
+<!-- WPM 计算说明弹窗 -->
+<div class="modal-mask" id="modal-mask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="关闭">×</button>
+    <h2 id="modal-title">WPM 是怎么算出来的？</h2>
+    <div class="modal-body">
+      <p><b>WPM（Words Per Minute，每分钟单词数）</b>是英文打字速度的标准度量。KeyCraft 严格使用以下公式：</p>
+      <div class="formula">WPM = (正确输入的英文字符数 ÷ 5) ÷ 经过的分钟数</div>
+      <ul class="explain-list">
+        <li><b>字符即“正确击键”</b>：每个位置<b>第一次</b>敲对就计 1 个正确字符；敲错后再改正，不重复计数。</li>
+        <li><b>空格和标点也算字符</b>：空格、句号、逗号等标点符号与字母一视同仁。这也是行业惯例（monkeytype、typing.com 均如此）。</li>
+        <li><b>除以 5</b>：英文单词平均长度按 5 个字符折算，所以 5 个正确字符 = 1 个“标准词”。</li>
+        <li><b>经过的分钟数</b>：从敲下第一个键开始计时，到完成文本（或计时结束）为止。</li>
+      </ul>
+      <div class="example-box">
+        <b>举例</b><br />
+        60 秒（1 分钟）内正确输入了 150 个字符（含空格与标点）：<br />
+        <code>(150 ÷ 5) ÷ 1 = 30 WPM</code><br />
+         30 秒（0.5 分钟）内输入同样 150 个字符则是 60 WPM
+      </div>
+      <p class="metric-row">
+        <span class="metric good">原始速度 = (全部击键数 ÷ 5) ÷ 分钟</span>
+        <span class="metric warn">准确率 = 正确击键 ÷ 全部击键 × 100%</span>
+      </p>
+      <p>结果页同时展示 <b>WPM（净速度）</b>、<b>原始速度</b>、<b>准确率</b> 与 <b>错误次数</b>，并给出每秒速度曲线和错键热力图，方便你判断真实水平。</p>
+      <p class="note">⚠️ WPM 仅针对<b>英文练习文本</b>测量。界面中的中文仅用于讲解，不计入任何 WPM 数据。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span>KeyCraft · 请使用台式机 / 笔记本的物理键盘 · 进度自动保存在本机浏览器</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
